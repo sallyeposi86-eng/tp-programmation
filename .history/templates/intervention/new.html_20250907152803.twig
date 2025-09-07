@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle Intervention{% endblock %}
+
+{% block body %}
+<h1>Créer une nouvelle intervention</h1>
+
+{# Flash message #}
+{% for message in app.flashes('success') %}
+    <div class="flash-success">{{ message }}</div>
+{% endfor %}
+
+{{ form_start(form) }}
+    {{ form_row(form.reference) }}
+    {{ form_row(form.nom_client) }}
+    {{ form_row(form.prenom_client) }}
+    {{ form_row(form.adresse_client) }}
+    {{ form_row(form.telephone_client) }}
+    {{ form_row(form.email_client) }}
+    {{ form_row(form.description) }}
+    {{ form_row(form.date_intervention) }}
+    {{ form_row(form.etat) }}
+    {{ form_row(form.technicien) }}
+    <button type="submit">Créer l'intervention</button>
+{{ form_end(form) }}
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des interventions{% endblock %}
+
+{% block body %}
+<div class="container">
+    <h1>Liste des interventions</h1>
+
+    <form method="get" style="margin-bottom: 20px;">
+        <input type="text" name="technicien" placeholder="Filtrer par technicien" value="{{ technicien }}">
+        <select name="etat">
+            <option value="">Tous les états</option>
+            <option value="En cours" {% if etat == 'En cours' %}selected{% endif %}>En cours</option>
+            <option value="Validée" {% if etat == 'Validée' %}selected{% endif %}>Validée</option>
+            <option value="Terminée" {% if etat == 'Terminée' %}selected{% endif %}>Terminée</option>
+        </select>
+        <button type="submit">Filtrer</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Référence</th>
+                <th>Client</th>
+                <th>Téléphone</th>
+                <th>Email</th>
+                <th>Technicien</th>
+                <th>Date</th>
+                <th>État</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in interventions %}
+            <tr>
+                <td>{{ i.reference }}</td>
+                <td>{{ i.nomClient }} {{ i.prenomClient }}</td>
+                <td>{{ i.telephoneClient }}</td>
+                <td>{{ i.emailClient }}</td>
+                <td>{{ i.technicien }}</td>
+                <td>{{ i.dateIntervention|date('d/m/Y H:i') }}</td>
+                <td>{{ i.etat }}</td>
+                <td>
+                    <a href="{{ path('intervention_print', {'id': i.id}) }}" target="_blank">Imprimer</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8">Aucune intervention trouvée</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

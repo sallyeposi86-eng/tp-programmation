@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Fiche Intervention</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        h1 { color: #007bff; }
+        p { margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <h1>Fiche Intervention</h1>
+    <p><strong>Référence :</strong> {{ intervention.reference }}</p>
+    <p><strong>Client :</strong> {{ intervention.nomClient }} {{ intervention.prenomClient }}</p>
+    <p><strong>Adresse :</strong> {{ intervention.adresseClient }}</p>
+    <p><strong>Téléphone :</strong> {{ intervention.telephoneClient }}</p>
+    <p><strong>Email :</strong> {{ intervention.emailClient }}</p>
+    <p><strong>Technicien :</strong> {{ intervention.technicien }}</p>
+    <p><strong>Date :</strong> {{ intervention.dateIntervention|date('d/m/Y H:i') }}</p>
+    <p><strong>État :</strong> {{ intervention.etat }}</p>
+    <p><strong>Description :</strong></p>
+    <p>{{ intervention.description }}</p>
+    <button onclick="window.print()">Imprimer</button>
+</body>
+</html>
